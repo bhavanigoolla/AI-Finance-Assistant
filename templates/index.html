@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Finance Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>AI Finance Assistant</h1>
+    <p>Manage Your Money Smartly</p>
+</header>
+
+<nav>
+    <a href="/">Dashboard</a>
+    <a href="/budgets">Budgets</a>
+    <a href="/insights">AI Insights</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<main>
+    <section class="cards">
+        <div class="card">
+            <h3>Total Income</h3>
+            <h2>₹{{ income }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <h2>₹{{ expense }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Balance</h3>
+            <h2>₹{{ balance }}</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Add Transaction</h2>
+
+        <form action="/add" method="POST">
+            <input type="text" name="description"
+                   placeholder="Description" required>
+
+            <input type="number" name="amount"
+                   placeholder="Amount" min="0.01"
+                   step="0.01" required>
+
+            <select name="type" required>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+
+            <button type="submit">Add Transaction</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Transaction History</h2>
+
+        {% for t in transactions %}
+        <div class="transaction">
+            {{ t[2] }} - ₹{{ t[3] }} - {{ t[4] }}
+            - {{ t[5] }}
+        </div>
+        {% else %}
+        <p>No transactions yet.</p>
+        {% endfor %}
+    </section>
+</main>
+
+</body>
+</html>
