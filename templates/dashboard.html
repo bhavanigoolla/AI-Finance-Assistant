@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finance Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>AI Finance Assistant</h1>
+    <h2>My Dashboard</h2>
+
+    <div class="login-box">
+        <h3>Welcome to Your Finance Dashboard!</h3>
+        <p>Manage your income and expenses easily.</p>
+
+        <h3>Add Transaction</h3>
+        <form method="POST">
+            <input type="text" name="description" placeholder="Description" required>
+            <input type="number" name="amount" placeholder="Amount" required>
+            <select name="type">
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+            <br><br>
+            <button type="submit">Add Transaction</button>
+        </form>
+
+        <p><a href="/logout">Logout</a></p>
+    </div>
+</body>
+</html>
