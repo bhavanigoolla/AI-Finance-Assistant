@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Finance Assistant - Budgets</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>AI Finance Assistant</h1>
+    <h2>Manage Your Budgets</h2>
+
+    <div class="login-box">
+
+        <h3>Add New Budget</h3>
+
+        <form method="POST" action="{{ url_for('budgets') }}">
+
+            <input
+                type="text"
+                name="category"
+                placeholder="Enter Category"
+                required
+            >
+
+            <input
+                type="number"
+                name="amount"
+                placeholder="Enter Budget Amount"
+                min="1"
+                step="0.01"
+                required
+            >
+
+            <button type="submit">Add Budget</button>
+
+        </form>
+
+        <h3>Your Budget List</h3>
+
+        {% if budgets %}
+
+            {% for budget in budgets %}
+
+                <p>
+                    {{ budget[0] }} - ₹{{ budget[1] }}
+                </p>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No budgets added yet.</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="{{ url_for('home') }}">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>
