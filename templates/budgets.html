@@ -2,64 +2,58 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>AI Finance Assistant - Budgets</title>
+    <title>My Budgets</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <h1>AI Finance Assistant</h1>
-    <h2>Manage Your Budgets</h2>
+    <div class="container">
 
-    <div class="login-box">
+        <h1>My Budgets</h1>
 
-        <h3>Add New Budget</h3>
+        <div class="card">
+            <h2>Manage Your Budget</h2>
 
-        <form method="POST" action="{{ url_for('budgets') }}">
+            <form method="POST" action="{{ url_for('budgets') }}">
 
-            <input
-                type="text"
-                name="category"
-                placeholder="Enter Category"
-                required
-            >
+                <input type="text"
+                       name="category"
+                       placeholder="Category"
+                       required>
 
-            <input
-                type="number"
-                name="amount"
-                placeholder="Enter Budget Amount"
-                min="1"
-                step="0.01"
-                required
-            >
+                <input type="number"
+                       name="amount"
+                       placeholder="Budget Amount"
+                       min="1"
+                       required>
 
-            <button type="submit">Add Budget</button>
+                <button type="submit">Add Budget</button>
 
-        </form>
+            </form>
+        </div>
 
-        <h3>Your Budget List</h3>
-
-        {% if budgets %}
+        <div class="card">
+            <h2>Your Saved Budgets</h2>
 
             {% for budget in budgets %}
-
-                <p>
+                <p class="budget-item">
                     {{ budget[0] }} - ₹{{ budget[1] }}
                 </p>
-
+            {% else %}
+                <p>No budgets added yet.</p>
             {% endfor %}
 
-        {% else %}
+        </div>
 
-            <p>No budgets added yet.</p>
-
-        {% endif %}
-
-        <br>
-
-        <a href="{{ url_for('home') }}">Back to Dashboard</a>
+        <p>
+            <a href="/dashboard">Back to Dashboard</a>
+        </p>
 
     </div>
 
 </body>
 </html>
+
