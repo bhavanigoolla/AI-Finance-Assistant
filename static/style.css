@@ -1,17 +1,22 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f0f4f8;
+    background: #eaf2ff;
     margin: 0;
     padding: 30px;
     text-align: center;
 }
 
-.login-box {
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.login-box, .card {
     background: white;
-    max-width: 350px;
-    margin: 50px auto;
-    padding: 30px;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 25px;
     border-radius: 15px;
     box-shadow: 0 4px 12px #cccccc;
 }
@@ -20,12 +25,17 @@ h1 {
     color: #2563eb;
 }
 
+h2 {
+    color: #1e40af;
+}
+
 input {
     width: 90%;
+    box-sizing: border-box;
     padding: 12px;
     margin: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
 }
 
 button {
@@ -33,9 +43,21 @@ button {
     color: white;
     padding: 12px 25px;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.budget-item {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
 a {
     color: #2563eb;
+    text-decoration: none;
 }
+
