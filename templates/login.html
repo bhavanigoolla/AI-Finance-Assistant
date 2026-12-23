@@ -3,19 +3,89 @@
 <html>
 <head>
     <title>AI Finance Assistant Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #c4b5fd);
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .login-box {
+            background: white;
+            max-width: 350px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #999;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        h2 {
+            color: #7c3aed;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 90%;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
 </head>
+
 <body>
+
     <h1>AI Finance Assistant</h1>
-    <h2>Welcome Back!</h2>
 
-    <form method="POST">
-        <input type="text" name="username" placeholder="Username" required>
-        <br><br>
-        <input type="password" name="password" placeholder="Password" required>
-        <br><br>
-        <button type="submit">Login</button>
-    </form>
+    <div class="login-box">
 
-    <p>New user? <a href="/register">Register Here</a></p>
+        <h2>Welcome Back!</h2>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="username"
+                   placeholder="Username"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>New user? <a href="/register">Register Here</a></p>
+
+    </div>
+
 </body>
 </html>
