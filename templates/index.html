@@ -194,17 +194,31 @@
 
         <h2>Transaction History</h2>
 
-        {% for t in transactions %}
+    {% if transactions %}
 
-        <div class="transaction">
-            {{ t[2] }} - ₹{{ t[3] }} - {{ t[4] }} - {{ t[5] }}
-        </div>
+<table>
+    <tr>
+        <th>Description</th>
+        <th>Amount</th>
+        <th>Type</th>
+        <th>Category</th>
+        <th>Date</th>
+    </tr>
 
-        {% else %}
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t[2] }}</td>
+        <td>₹{{ "%.2f"|format(t[3]) }}</td>
+        <td>{{ t[4] }}</td>
+        <td>{{ t[5] }}</td>
+        <td>{{ t[6] }}</td>
+    </tr>
+    {% endfor %}
+</table>
 
-        <p>No transactions yet.</p>
-
-        {% endfor %}
+{% else %}
+<p>No transactions yet.</p>
+{% endif %}
 
     </section>
 
