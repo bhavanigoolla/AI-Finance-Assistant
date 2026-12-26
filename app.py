@@ -246,23 +246,29 @@ def insights():
         return redirect(url_for("login"))
 
     con = connect_db()
+
     rows = con.execute("""
         SELECT category, SUM(amount)
         FROM transactions
         WHERE user_id=? AND type='Expense'
         GROUP BY category
     """, (session["user_id"],)).fetchall()
+
     con.close()
+
+    total_expense = sum(row[1] for row in rows)
 
     if rows:
         highest = max(rows, key=lambda x: x[1])
         message = "Your highest spending category is " + highest[0]
     else:
+        highest = ("None", 0)
         message = "Add transactions to receive spending insights."
 
-    return render_template("insights.html", message=message)
-
-if __name__ == "__main__":
-    create_tables()
-    app.run(debug=True)
-          
+    return render_template(
+        "insights.html",
+        message=message,
+        rows=rows,
+        total_expense=total_expense,
+        highest=highest
+    )
