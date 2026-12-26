@@ -135,6 +135,24 @@ def login():
             session["user_id"] = user[0]
             return redirect(url_for("home"))
 
+        return "Invalid username or password"
+
+    return render_template("login.html")
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        con = connect_db()
+        user = con.execute(
+            "SELECT id, username, password FROM users WHERE username=?",
+            (username,)
+        ).fetchone()
+        con.close()
+
+        if user and check_password_hash(user[2], password):
+            session["user_id"] = user[0]
+            return redirect(url_for("home"))
+
         return "Invalid username or password. Please register again."
 
     return render_template("login.html")
