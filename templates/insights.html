@@ -2,41 +2,42 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>AI Finance Insights</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>AI Spending Insights</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <style>
         body {
-            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
             font-family: Arial, sans-serif;
+            background: #eef2ff;
             text-align: center;
-            padding: 30px;
+            padding: 20px;
         }
 
-        .login-box {
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .card {
             background: white;
-            max-width: 450px;
-            margin: 50px auto;
-            padding: 30px;
+            padding: 22px;
+            margin: 18px 0;
             border-radius: 15px;
-            box-shadow: 0 5px 15px #999;
+            box-shadow: 0 3px 12px #ccc;
         }
 
-        h1 {
-            color: #1d4ed8;
-        }
+        h1 { color: #1d4ed8; }
+        h2 { color: #6d28d9; }
 
-        h2 {
-            color: #7c3aed;
-        }
-
-        h3 {
+        .amount {
             color: #059669;
+            font-size: 28px;
+            font-weight: bold;
         }
 
-        p {
-            color: #333;
-            font-size: 17px;
+        .item {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
         }
 
         a {
@@ -44,32 +45,45 @@
             background: #2563eb;
             color: white;
             padding: 12px 25px;
-            text-decoration: none;
             border-radius: 8px;
-            margin-top: 15px;
-        }
-
-        a:hover {
-            background: #1e40af;
+            text-decoration: none;
         }
     </style>
 </head>
 
 <body>
+<div class="container">
 
     <h1>AI Finance Assistant</h1>
     <h2>AI Spending Insights</h2>
 
-    <div class="login-box">
-
-        <h3>Your Financial Analysis</h3>
-
-        <p>{{ message }}</p>
-
-        <a href="{{ url_for('home') }}">Back to Home</a>
-
+    <div class="card">
+        <h3>Total Expenses</h3>
+        <p class="amount">₹{{ "%.2f"|format(total_expense) }}</p>
     </div>
 
+    <div class="card">
+        <h3>Financial Analysis</h3>
+        <p>{{ message }}</p>
+        <p>Highest Spending: {{ highest[0] }}</p>
+        <p>Amount: ₹{{ "%.2f"|format(highest[1]) }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Category-wise Expenses</h3>
+
+        {% for row in rows %}
+        <div class="item">
+            <strong>{{ row[0] }}</strong>
+            <p>₹{{ "%.2f"|format(row[1]) }}</p>
+        </div>
+        {% else %}
+        <p>No expense data available.</p>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('home') }}">Back to Dashboard</a>
+
+</div>
 </body>
 </html>
-
